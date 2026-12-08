@@ -3,7 +3,7 @@ namespace Tests;
 public class SagaStateMachineTests
 {
     #region SagaStateMachineTests
-    [Fact]
+    [Test]
     public async Task Run()
     {
         // Based on https://masstransit-project.com/usage/testing.html#saga-state-machine

@@ -49,7 +49,7 @@ Using traditional asserts consumer interactions can be tested as follows:
 <!-- snippet: ConsumerTestAsserts -->
 <a id='snippet-ConsumerTestAsserts'></a>
 ```cs
-[Fact]
+[Test]
 public async Task TestWithAsserts()
 {
     using var harness = new InMemoryTestHarness();
@@ -66,13 +66,13 @@ public async Task TestWithAsserts()
                 });
 
         // did the endpoint consume the message
-        Assert.True(await harness.Consumed.Any<SubmitOrder>());
+        await Assert.That(await harness.Consumed.Any<SubmitOrder>()).IsTrue();
         // did the actual consumer consume the message
-        Assert.True(await consumerHarness.Consumed.Any<SubmitOrder>());
+        await Assert.That(await consumerHarness.Consumed.Any<SubmitOrder>()).IsTrue();
         // the consumer publish the event
-        Assert.True(await harness.Published.Any<OrderSubmitted>());
+        await Assert.That(await harness.Published.Any<OrderSubmitted>()).IsTrue();
         // ensure that no faults were published by the consumer
-        Assert.False(await harness.Published.Any<Fault<SubmitOrder>>());
+        await Assert.That(await harness.Published.Any<Fault<SubmitOrder>>()).IsFalse();
     }
     finally
     {
@@ -88,7 +88,7 @@ Using Verify, the TestHarness and any number of ConsumerHarness, can be passed t
 <!-- snippet: ConsumerTestVerify -->
 <a id='snippet-ConsumerTestVerify'></a>
 ```cs
-[Fact]
+[Test]
 public async Task TestWithVerify()
 {
     using var harness = new InMemoryTestHarness();
@@ -184,7 +184,7 @@ The following Saga test:
 <!-- snippet: SagaTests -->
 <a id='snippet-SagaTests'></a>
 ```cs
-[Fact]
+[Test]
 public async Task Run()
 {
     using var harness = new InMemoryTestHarness();

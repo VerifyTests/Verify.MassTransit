@@ -2,15 +2,15 @@ namespace Tests;
 
 public class NullContextTests
 {
-    [Fact]
+    [Test]
     public Task PublishedMessage() =>
         Verify(new FakePublishedMessage());
 
-    [Fact]
+    [Test]
     public Task ReceivedMessage() =>
         Verify(new FakeReceivedMessage());
 
-    [Fact]
+    [Test]
     public Task SentMessage() =>
         Verify(new FakeSentMessage());
 

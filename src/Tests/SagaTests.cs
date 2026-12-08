@@ -3,7 +3,7 @@
 public class SagaTests
 {
     #region SagaTests
-    [Fact]
+    [Test]
     public async Task Run()
     {
         using var harness = new InMemoryTestHarness();

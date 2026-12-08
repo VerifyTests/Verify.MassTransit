@@ -2,9 +2,14 @@
 {
     public static void WriteHeaders(this VerifyJsonWriter writer, object context, Headers headers)
     {
-        if (headers.Any())
+        // MT-Activity-* headers carry tracing state (trace ids and baggage) that differs per run
+        var filtered = headers
+            .GetAll()
+            .Where(_ => !_.Key.StartsWith("MT-Activity-", StringComparison.Ordinal))
+            .ToList();
+        if (filtered.Count > 0)
         {
-            writer.WriteMember(context, headers, "Headers");
+            writer.WriteMember(context, filtered, "Headers");
         }
     }
 

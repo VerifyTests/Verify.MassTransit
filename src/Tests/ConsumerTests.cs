@@ -4,7 +4,7 @@ public class ConsumerTests
 {
     #region ConsumerTestAsserts
 
-    [Fact]
+    [Test]
     public async Task TestWithAsserts()
     {
         using var harness = new InMemoryTestHarness();
@@ -21,13 +21,13 @@ public class ConsumerTests
                     });
 
             // did the endpoint consume the message
-            Assert.True(await harness.Consumed.Any<SubmitOrder>());
+            await Assert.That(await harness.Consumed.Any<SubmitOrder>()).IsTrue();
             // did the actual consumer consume the message
-            Assert.True(await consumerHarness.Consumed.Any<SubmitOrder>());
+            await Assert.That(await consumerHarness.Consumed.Any<SubmitOrder>()).IsTrue();
             // the consumer publish the event
-            Assert.True(await harness.Published.Any<OrderSubmitted>());
+            await Assert.That(await harness.Published.Any<OrderSubmitted>()).IsTrue();
             // ensure that no faults were published by the consumer
-            Assert.False(await harness.Published.Any<Fault<SubmitOrder>>());
+            await Assert.That(await harness.Published.Any<Fault<SubmitOrder>>()).IsFalse();
         }
         finally
         {
@@ -39,7 +39,7 @@ public class ConsumerTests
 
     #region ConsumerTestVerify
 
-    [Fact]
+    [Test]
     public async Task TestWithVerify()
     {
         using var harness = new InMemoryTestHarness();

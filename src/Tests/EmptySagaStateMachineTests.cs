@@ -2,7 +2,7 @@ namespace Tests;
 
 public class EmptySagaStateMachineTests
 {
-    [Fact]
+    [Test]
     public async Task EmptyEventsAndStateChangesAreOmitted()
     {
         await using var provider = new ServiceCollection()
